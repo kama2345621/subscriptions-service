@@ -1,7 +1,7 @@
 package main
 
 import (
-	"fmt"
+	"log"
 	"net/http"
 
 	_ "github.com/kama2345621/subscriptions-service/docs"
@@ -24,12 +24,12 @@ func main() {
 
 	db, err := database.NewDatabase()
 	if err != nil {
-		panic(err)
+		log.Fatal(err)
 	}
 
 	defer db.Close()
 
-	fmt.Println("Database connected")
+	log.Println("Database connected")
 
 	subscriptionRepo := repository.NewSubscriptionRepository(db)
 
@@ -65,7 +65,7 @@ func main() {
 
 	r.Get("/swagger/*", httpSwagger.WrapHandler)
 
-	fmt.Println("Server started on port 8080")
+	log.Println("Server started on port 8080")
 
 	http.ListenAndServe(":8080", r)
 }
